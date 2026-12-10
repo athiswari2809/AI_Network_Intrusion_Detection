@@ -21,7 +21,9 @@ MODELS.mkdir(exist_ok=True)
 
 CAT_COLS = ["proto", "service", "state"]
 TARGETS = ["attack_cat", "label"]
-SKEW_LIMIT = 5.0  # columns more skewed than this get a log transform
+SKEW_LIMIT = 5.0       # more skewed than this -> log transform
+MIN_DISTINCT = 10      # ...but only for columns with more than this many distinct values
+MIN_CATEGORY_ROWS = 50  # categories with fewer train rows are merged into 'infrequent'
 
 
 def main() -> None:
@@ -34,7 +36,9 @@ def main() -> None:
     numeric_cols = [c for c in X_train.columns if c not in CAT_COLS]
     skewed = [
         c for c in numeric_cols
-        if X_train[c].min() >= 0 and X_train[c].skew() > SKEW_LIMIT
+        if X_train[c].nunique() > MIN_DISTINCT
+        and X_train[c].min() >= 0
+        and X_train[c].skew() > SKEW_LIMIT
     ]
     other_num = [c for c in numeric_cols if c not in skewed]
     print(f"Numeric columns: {len(numeric_cols)} "
@@ -44,7 +48,8 @@ def main() -> None:
     preprocessor = ColumnTransformer(
         transformers=[
             ("cat", OneHotEncoder(handle_unknown="infrequent_if_exist",
-                                  min_frequency=0.01, sparse_output=False), CAT_COLS),
+                                  min_frequency=MIN_CATEGORY_ROWS,
+                                  sparse_output=False), CAT_COLS),
             ("skew", Pipeline([
                 ("log", FunctionTransformer(np.log1p, feature_names_out="one-to-one")),
                 ("scale", StandardScaler()),
@@ -62,8 +67,10 @@ def main() -> None:
     ohe = preprocessor.named_transformers_["cat"]
     print("\nCategorical encoding:")
     for col, cats, infreq in zip(CAT_COLS, ohe.categories_, ohe.infrequent_categories_):
-        n_merged = 0 if infreq is None else len(infreq)
-        print(f"  {col}: {len(cats)} values -> {len(cats) - n_merged} kept, {n_merged} merged as 'infrequent'")
+        merged = [] if infreq is None else list(infreq)
+        kept = [c for c in cats if c not in merged]
+        print(f"  {col}: {len(cats)} values -> {len(kept)} kept, {len(merged)} merged as 'infrequent'")
+        print(f"     kept: {kept}")
 
     # labels
     le = LabelEncoder().fit(train["attack_cat"])
