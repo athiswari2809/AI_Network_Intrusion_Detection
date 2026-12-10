@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "fields": {
+    "src_ip":        {"required": false, "description": "Source IP address",            "aliases": ["srcip", "src_ip", "source_ip"]},
+    "dst_ip":        {"required": false, "description": "Destination IP address",       "aliases": ["dstip", "dst_ip", "destination_ip"]},
+    "src_port":      {"required": false, "description": "Source port",                  "aliases": ["sport", "src_port", "source_port"]},
+    "dst_port":      {"required": false, "description": "Destination port",             "aliases": ["dsport", "dport", "dst_port", "destination_port"]},
+    "protocol":      {"required": true,  "description": "Transport protocol",           "aliases": ["proto", "protocol"]},
+    "service":       {"required": false, "description": "Application service",          "aliases": ["service"]},
+    "state":         {"required": false, "description": "Connection state",             "aliases": ["state"]},
+    "flow_duration": {"required": true,  "description": "Flow duration",                "aliases": ["dur", "duration", "flow_duration"]},
+    "src_packets":   {"required": true,  "description": "Packets source to destination","aliases": ["spkts", "src_packets", "source_packets"]},
+    "dst_packets":   {"required": true,  "description": "Packets destination to source","aliases": ["dpkts", "dst_packets", "destination_packets"]},
+    "src_bytes":     {"required": true,  "description": "Bytes source to destination",  "aliases": ["sbytes", "src_bytes", "source_bytes"]},
+    "dst_bytes":     {"required": true,  "description": "Bytes destination to source",  "aliases": ["dbytes", "dst_bytes", "destination_bytes"]},
+    "flow_rate":     {"required": false, "description": "Packets per second",           "aliases": ["rate", "flow_rate"]},
+    "src_ttl":       {"required": false, "description": "Source time to live",          "aliases": ["sttl", "src_ttl"]},
+    "dst_ttl":       {"required": false, "description": "Destination time to live",     "aliases": ["dttl", "dst_ttl"]},
+    "attack_label":  {"required": false, "description": "Attack category (if labelled)","aliases": ["attack_cat", "attack_category", "attack_type"]},
+    "binary_label":  {"required": false, "description": "0 normal / 1 attack (if labelled)", "aliases": ["label", "is_attack"]}
+  }
+}
