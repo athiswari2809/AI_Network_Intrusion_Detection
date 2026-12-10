@@ -24,3 +24,10 @@ Normal 51,890 | Exploits 19,844 | Fuzzers 16,150 | Reconnaissance 7,522 | Generi
 
 ## Cleaning decisions (Day 3)
 - Drop `id`; remove exact duplicates; remove train/test overlap; fit encoders on train only
+
+## Cleaning results
+- After exact-duplicate removal: train 107,740, test 55,945
+- Train rows with conflicting labels dropped: 8,472 (train now 99,268)
+- Test rows also present in train removed: 2,030 (test now 53,915)
+- Heaviest conflict loss: Analysis 75%, Backdoor 74%, DoS 35%. These classes are partly indistinguishable with the available features.
+- Test conflicts deliberately kept, so test scores are not inflated.
