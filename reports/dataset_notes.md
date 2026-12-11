@@ -31,3 +31,11 @@ Normal 51,890 | Exploits 19,844 | Fuzzers 16,150 | Reconnaissance 7,522 | Generi
 - Test rows also present in train removed: 2,030 (test now 53,915)
 - Heaviest conflict loss: Analysis 75%, Backdoor 74%, DoS 35%. These classes are partly indistinguishable with the available features.
 - Test conflicts deliberately kept, so test scores are not inflated.
+
+## Feature analysis (train, 61 encoded features)
+- No constant columns.
+- 11 pairs with |r| > 0.95, e.g. is_ftp_login/ct_ftp_cmd (1.00), proto_tcp/swin (1.00), swin/dwin (0.98), trans_depth/ct_flw_http_mthd (0.96).
+- Highest mutual information with attack class: sbytes 0.81, dbytes 0.66, smean 0.57, dmean 0.54, sttl 0.53, ct_state_ttl 0.47, dttl 0.47.
+- Lowest: is_sm_ips_ports, service_ftp, service_snmp (about 0).
+- Caution: TTL features rank high and may reflect the lab testbed rather than general attack behaviour.
+- Plan: XGBoost uses all features. Isolation Forest tested with and without ct_ftp_cmd, swin, dwin, ct_flw_http_mthd, proto_udp.
